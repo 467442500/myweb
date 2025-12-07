@@ -1,0 +1,259 @@
+/* --- V3.0 最终样式代码包 --- */
+
+:root {
+    /* 颜色变量 */
+    --bg-primary: #1e1e1e; /* 主背景 */
+    --bg-secondary: #252526; /* 元素背景 (卡片, 侧边栏) */
+    --text-primary: #f0f0f0; /* 主文本颜色 */
+    --text-secondary: #aaaaaa; /* 次要文本颜色 */
+    --border-color: #3e3e3e; /* 边框/分割线 */
+    --accent-color: #569cd6; /* 强调色 (蓝色) */
+    --error-color: #f44747; /* 错误/未完成色 (红色) */
+    --success-color: #4dc55e; /* 完成色 (绿色) */
+}
+
+body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+}
+
+header {
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    padding: 15px 20px;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.app-container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/* --- 按钮基础样式 --- */
+button {
+    padding: 8px 15px;
+    cursor: pointer;
+    background-color: var(--accent-color); 
+    border: none;
+    border-radius: 4px;
+    color: white;
+    transition: background-color 0.2s;
+}
+
+button:hover {
+    background-color: #4a8dc7;
+}
+
+/* --- 日历视图 --- */
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 10px;
+    background-color: var(--bg-secondary);
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.calendar-header h2 {
+    margin: 0;
+}
+
+.calendar-header button {
+    background-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px; 
+}
+
+.day-header {
+    text-align: center;
+    padding: 10px 0;
+    font-weight: bold;
+    color: var(--text-secondary);
+}
+
+.calendar-cell {
+    min-height: 200px; 
+    padding: 10px;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px; 
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2); 
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.2s, box-shadow 0.2s;
+    overflow: hidden; 
+}
+
+.calendar-cell:hover {
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.4); 
+    transform: translateY(-2px); 
+}
+
+.date-num {
+    font-size: 1.2em;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 5px; 
+    display: block; 
+}
+
+.current-day {
+    border: 2px solid var(--error-color); 
+    box-shadow: 0 0 10px rgba(244, 71, 71, 0.5);
+}
+
+/* 任务概览在卡片内显示 */
+.task-summary {
+    font-size: 0.75em; 
+    color: var(--text-secondary);
+    padding-top: 5px;
+    border-top: 1px solid var(--border-color);
+}
+
+.task-summary .incomplete-count {
+    font-weight: bold;
+    color: var(--error-color); 
+    display: block;
+    margin-bottom: 3px; 
+}
+
+.task-preview-item {
+    display: flex; 
+    align-items: center; 
+    margin: 1px 0;
+    line-height: 1.2;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    margin-right: 5px;
+    flex-shrink: 0;
+}
+
+.dot-incomplete {
+    background-color: var(--error-color); 
+}
+
+.dot-completed {
+    background-color: var(--success-color); 
+}
+
+.task-summary p {
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.empty {
+    background-color: #222222;
+    box-shadow: none;
+    cursor: default;
+    border: 1px dashed var(--border-color);
+}
+
+/* --- 模态框/弹窗 (居中) --- */
+.modal {
+    display: none; 
+    position: fixed; 
+    z-index: 1000; 
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.7); 
+    
+    /* 居中核心 */
+    justify-content: center; 
+    align-items: center; 
+}
+
+.modal-content {
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    padding: 25px;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 600px;
+    position: relative;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.8); 
+    
+    margin: 0; 
+}
+
+.close-btn {
+    color: var(--text-secondary);
+    float: right;
+    font-size: 32px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.task-item {
+    display: flex;
+    align-items: flex-start;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--border-color);
+}
+
+.task-item input[type="checkbox"] {
+    margin: 5px 10px 0 0; 
+    flex-shrink: 0;
+}
+
+.task-title.completed {
+    text-decoration: line-through;
+    color: var(--text-secondary);
+}
+
+/* 新建任务区域样式 */
+.new-task-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.new-task-form input[type="text"],
+.new-task-form textarea {
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    background-color: #333333; /* 输入框底色 */
+    color: var(--text-primary);
+    border-radius: 4px;
+}
+
+.new-task-form button {
+    align-self: flex-end;
+    width: 80px; 
+    background-color: var(--accent-color);
+}
+
+/* 删除按钮与输入框底色保持一致 */
+.delete-btn {
+    background-color: #333333; 
+    color: var(--text-primary); 
+    border: 1px solid var(--border-color); 
+    box-shadow: none; 
+}
+
+.delete-btn:hover {
+    background-color: #444444;
+}

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日历任务 Dark Mode (V3.0)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-mode"> 
+
+    <header>
+        <div class="header-content">
+            <h1>🗓 极简任务日历</h1>
+        </div>
+    </header>
+
+    <div class="app-container">
+        
+        <main id="main-content">
+            <div id="calendar-view" class="view active">
+                <div class="calendar-header">
+                    <button id="prev-month">❮</button>
+                    <h2 id="current-month-year"></h2>
+                    <button id="next-month">❯</button>
+                    <button id="today-btn" title="跳回今日">今日</button>
+                </div>
+                <div id="calendar-grid" class="calendar-grid">
+                    </div>
+            </div>
+
+            <div id="task-detail-modal" class="modal">
+                <div class="modal-content">
+                    <span class="close-btn">&times;</span>
+                    <h3 id="modal-date-title"></h3>
+                    <div id="tasks-list">
+                        </div>
+                    <div class="new-task-form">
+                        <input type="text" id="new-task-input" placeholder="任务主标题..." required>
+                        <textarea id="task-description-input" placeholder="任务详情..." rows="2"></textarea>
+                        <button id="add-task-btn">新建</button>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
